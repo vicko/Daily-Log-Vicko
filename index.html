@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101b">
+  <meta name="description" content="Daily Log - jurnal harian pribadi untuk mencatat kegiatan, pikiran, dan mood.">
+  <title>Daily Log — Jurnal Harian Vicko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daily Log beranda">
+        <span class="brand-mark">DL</span>
+        <span>Daily Log</span>
+      </a>
 
+      <button class="new-entry-button" id="newEntryButton" type="button">
+        <span aria-hidden="true">＋</span> Catatan baru
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Navigasi jurnal">
+        <button class="nav-item active" type="button" data-filter="all">
+          <span aria-hidden="true">▦</span> Semua catatan
+          <span class="nav-count" id="allCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-filter="favorite">
+          <span aria-hidden="true">☆</span> Favorit
+          <span class="nav-count" id="favoriteCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-avatar">V</div>
+        <div>
+          <strong>Vicko</strong>
+          <span>Jurnal pribadi</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="today-label" id="todayLabel"></p>
+          <h1>Jurnal Harian</h1>
+        </div>
+        <button class="mobile-new-button" id="mobileNewButton" type="button" aria-label="Tambah catatan baru">＋</button>
+      </header>
+
+      <section class="toolbar" aria-label="Pencarian dan filter">
+        <label class="search-box" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Cari catatan..." autocomplete="off">
+        </label>
+
+        <label class="category-filter" for="categoryFilter">
+          <span>Kategori</span>
+          <select id="categoryFilter">
+            <option value="all">Semua</option>
+            <option value="Personal">Personal</option>
+            <option value="Belajar">Belajar</option>
+            <option value="Ide">Ide</option>
+            <option value="Refleksi">Refleksi</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="entries-section" aria-live="polite">
+        <div class="entries-heading">
+          <h2 id="entriesHeading">Semua catatan</h2>
+          <span id="entriesCount">0 catatan</span>
+        </div>
+        <div class="entries-grid" id="entriesGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="entry-dialog" id="entryDialog">
+    <form id="entryForm" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-label">Catatan harian</p>
+          <h2 id="dialogTitle">Catatan baru</h2>
+        </div>
+        <button class="icon-button close-button" id="closeDialogButton" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <input type="hidden" id="entryId">
+
+      <label class="form-field" for="entryTitle">
+        <span>Judul</span>
+        <input id="entryTitle" type="text" maxlength="80" placeholder="Apa yang terjadi hari ini?" required>
+      </label>
+
+      <label class="form-field" for="entryCategory">
+        <span>Kategori</span>
+        <select id="entryCategory">
+          <option value="Personal">Personal</option>
+          <option value="Belajar">Belajar</option>
+          <option value="Ide">Ide</option>
+          <option value="Refleksi">Refleksi</option>
+        </select>
+      </label>
+
+      <label class="form-field" for="entryContent">
+        <span>Cerita</span>
+        <textarea id="entryContent" rows="8" maxlength="1200" placeholder="Tuliskan hal yang ingin kamu ingat..." required></textarea>
+      </label>
+
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancelButton" type="button">Batal</button>
+        <button class="button button-primary" type="submit">Simpan catatan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
