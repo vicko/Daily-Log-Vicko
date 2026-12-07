@@ -1,0 +1,164 @@
+.export-button,
+.prompt-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(167, 139, 250, 0.08);
+  color: var(--text);
+  font-weight: 700;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.export-button {
+  padding: 10px 13px;
+  white-space: nowrap;
+}
+
+.export-button:hover,
+.prompt-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(167, 139, 250, 0.48);
+  background: rgba(167, 139, 250, 0.15);
+}
+
+.mood-field {
+  min-width: 0;
+  margin: 0 0 17px;
+  padding: 0;
+  border: 0;
+}
+
+.mood-field legend {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.mood-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mood-option {
+  display: grid;
+  min-height: 67px;
+  place-items: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #101017;
+  color: var(--muted);
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.mood-option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+.mood-option.selected {
+  border-color: var(--accent);
+  background: rgba(167, 139, 250, 0.13);
+  color: var(--text);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.08);
+}
+
+.mood-option span {
+  font-size: 1.25rem;
+}
+
+.mood-option small {
+  font-size: 0.68rem;
+}
+
+.content-label-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+#characterCount {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.prompt-button {
+  padding: 9px 12px;
+  color: var(--accent-hover);
+  font-size: 0.8rem;
+}
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.entry-meta .entry-date {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.entry-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.entry-card {
+  animation: card-in 280ms ease both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+  }
+
+  .export-button {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mood-options {
+    gap: 4px;
+  }
+
+  .mood-option small {
+    font-size: 0.61rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-card {
+    animation: none;
+  }
+
+  .export-button,
+  .prompt-button,
+  .mood-option {
+    transition: none;
+  }
+}
