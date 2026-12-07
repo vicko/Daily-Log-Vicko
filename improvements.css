@@ -1,5 +1,75 @@
 :root {
-  --summary-accent: #61a6ff;
+  --bg: #07070b;
+  --sidebar: #0b0b12;
+  --surface: #101017;
+  --surface-hover: #171721;
+  --line: #252432;
+  --text: #f3f0f8;
+  --muted: #9c98aa;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --danger: #fb7185;
+  --shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+  --summary-accent: #a78bfa;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(139, 92, 246, 0.09), transparent 32rem),
+    radial-gradient(ellipse at 10% 70%, rgba(80, 60, 110, 0.06), transparent 30rem),
+    var(--bg);
+}
+
+.sidebar {
+  background: rgba(11, 11, 18, 0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.brand:focus-visible {
+  outline-color: rgba(167, 139, 250, 0.65);
+}
+
+.entry-card:hover {
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.entry-category,
+.profile-avatar {
+  border-color: rgba(167, 139, 250, 0.3);
+  background-color: rgba(167, 139, 250, 0.1);
+  color: var(--accent);
+}
+
+.entry-category {
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.profile-avatar {
+  background: rgba(167, 139, 250, 0.1);
+}
+
+.new-entry-button,
+.mobile-new-button,
+.button-primary,
+.brand-mark,
+.summary-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #100b1b;
+}
+
+.new-entry-button:hover,
+.button-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.today-label,
+.dialog-label {
+  color: var(--accent);
 }
 
 .app-shell {
@@ -39,15 +109,15 @@
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: linear-gradient(145deg, var(--surface), rgba(21, 29, 45, 0.72));
+  background: linear-gradient(145deg, var(--surface), rgba(16, 16, 23, 0.72));
 }
 
 .summary-featured {
   align-items: center;
   flex-direction: row;
   background:
-    radial-gradient(circle at 100% 0%, rgba(97, 166, 255, 0.18), transparent 55%),
-    linear-gradient(145deg, var(--surface), rgba(21, 29, 45, 0.72));
+    radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.15), transparent 55%),
+    linear-gradient(145deg, var(--surface), rgba(16, 16, 23, 0.72));
 }
 
 .summary-featured div {
@@ -90,8 +160,6 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: var(--summary-accent);
-  color: #09111e;
   font-size: 1.2rem;
   font-weight: 800;
 }
@@ -104,10 +172,19 @@
 .entry-card {
   min-height: 190px;
   padding: 18px;
+  background: linear-gradient(145deg, #101017, rgba(13, 13, 19, 0.92));
 }
 
 .entry-card h3 {
   margin-top: 14px;
+}
+
+.entry-dialog {
+  background: #0d0c13;
+}
+
+.entry-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.84);
 }
 
 @media (max-width: 980px) {
