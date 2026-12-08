@@ -6,7 +6,7 @@
   gap: 8px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: rgba(167, 139, 250, 0.08);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--text);
   font-weight: 700;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
@@ -16,8 +16,8 @@
 .export-button:hover,
 .prompt-button:hover {
   transform: translateY(-1px);
-  border-color: rgba(167, 139, 250, 0.48);
-  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .mood-field { min-width: 0; margin: 0 0 17px; padding: 0; border: 0; }
@@ -31,12 +31,12 @@
   padding: 7px 4px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #101017;
+  background: #111111;
   color: var(--muted);
   transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
 }
-.mood-option:hover { transform: translateY(-2px); border-color: rgba(167, 139, 250, 0.5); }
-.mood-option.selected { border-color: var(--accent); background: rgba(167, 139, 250, 0.13); color: var(--text); box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.08); }
+.mood-option:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.5); }
+.mood-option.selected { border-color: var(--accent); background: rgba(255, 255, 255, 0.12); color: var(--text); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08); }
 .mood-option span { font-size: 1.25rem; }
 .mood-option small { font-size: 0.68rem; }
 .content-label-row { display: flex; justify-content: space-between; }
@@ -56,9 +56,9 @@
   margin: -8px 0 24px;
   padding: 16px 18px;
   overflow: hidden;
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 13px;
-  background: linear-gradient(105deg, rgba(167, 139, 250, 0.1), rgba(16, 16, 23, 0.72) 75%);
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0.08), rgba(17, 17, 17, 0.72) 75%);
 }
 .inspiration-card::after {
   position: absolute;
@@ -66,9 +66,9 @@
   right: 48px;
   width: 120px;
   height: 120px;
-  border: 1px solid rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
-  box-shadow: 0 0 0 18px rgba(167, 139, 250, 0.025), 0 0 0 36px rgba(167, 139, 250, 0.02);
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.025), 0 0 0 36px rgba(255, 255, 255, 0.02);
   content: "";
   pointer-events: none;
 }
@@ -85,12 +85,12 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: rgba(7, 7, 11, 0.55);
+  background: rgba(7, 7, 7, 0.55);
   color: var(--accent-hover);
   font-size: 1.25rem;
   transition: transform 220ms ease, background 160ms ease;
 }
-.inspiration-refresh:hover { transform: rotate(35deg); background: rgba(167, 139, 250, 0.14); }
+.inspiration-refresh:hover { transform: rotate(35deg); background: rgba(255, 255, 255, 0.13); }
 .inspiration-changing { animation: inspiration-in 240ms ease both; }
 @keyframes inspiration-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -108,8 +108,8 @@
 .site-footer a { color: var(--accent-hover); font-weight: 800; text-decoration: none; }
 .site-footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .footer-mark { color: var(--accent); animation: soft-glow 2.8s ease-in-out infinite; }
-.footer-divider { color: #5e596a; }
-@keyframes soft-glow { 50% { text-shadow: 0 0 12px rgba(167, 139, 250, 0.8); } }
+.footer-divider { color: #777777; }
+@keyframes soft-glow { 50% { text-shadow: 0 0 12px rgba(255, 255, 255, 0.8); } }
 
 @media (max-width: 720px) {
   .toolbar { display: grid; grid-template-columns: 1fr auto; }
